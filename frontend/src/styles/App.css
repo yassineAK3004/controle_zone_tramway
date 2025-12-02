@@ -1,0 +1,613 @@
+/* === GLOBAL === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* === HEADER === */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #003366, #006699);
+  color: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 45px;
+  margin-right: 1rem;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.logo-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #00bcd4;
+}
+
+.btn-login {
+  background-color: #00bcd4;
+  color: white;
+  padding: 0.55rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 188, 212, 0.4);
+  transition: background-color 0.3s ease;
+}
+
+.btn-login:hover {
+  background-color: #0097a7;
+}
+/* === Responsive HEADER === */
+.hamburger {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+    flex-direction: column;
+    gap: 1.2rem;
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: #003366;
+    width: 100%;
+    padding: 1rem 2rem;
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+  }
+
+  .app.menu-open .nav {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .header {
+    flex-wrap: wrap;
+  }
+
+  .logo-text {
+    font-size: 1.4rem;
+  }
+}
+
+
+
+/* === HERO SECTION === */
+.hero-section {
+  padding: 5rem 2rem;
+  background-color: #f1f5f9;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.hero-card {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  height: 320px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-card.hovered {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+.hero-content {
+  z-index: 2;
+  color: white;
+  max-width: 80%;
+  padding: 1rem;
+}
+
+.hero-content h2 {
+  font-size: 1.75rem;
+  margin-bottom: 0.7rem;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 1.05rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.5;
+}
+
+.btn-primary {
+  background-color: #00bcd4;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 188, 212, 0.5);
+  transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+  background-color: #0097a7;
+}
+
+/* === POPUP MODAL === */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.popup-content {
+  background-color: white;
+  color: #1e293b;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.popup-content h2 {
+  margin-bottom: 1rem;
+  color: #003366;
+  font-size: 1.5rem;
+}
+
+.popup-content p {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.close-btn {
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.close-btn:hover {
+  background-color: #0097a7;
+}
+
+/* === ABOUT SECTION === */
+.about-section {
+  padding: 5rem 2rem;
+  background-color: white;
+  text-align: center;
+}
+
+.about-section h2 {
+  font-size: 2.25rem;
+  margin-bottom: 1.25rem;
+  color: #003366;
+  font-weight: 700;
+}
+
+.about-section p {
+  font-size: 1.15rem;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.feature-card {
+  background: #f8fafc;
+  padding: 1.75rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.07);
+  flex: 1 1 280px;
+  max-width: 320px;
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+}
+
+.feature-blue {
+  border-left: 6px solid #0ea5e9;
+}
+
+.feature-turquoise {
+  border-left: 6px solid #10b981;
+}
+
+.feature-gray {
+  border-left: 6px solid #64748b;
+}
+
+/* === CONTACT SECTION === */
+.contact-images-section {
+  padding: 5rem 2rem;
+  background-color: #f9fafb;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.contact-block {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.contact-block.reverse {
+  flex-direction: row-reverse;
+}
+
+.contact-image {
+  flex: 1 1 320px;
+  height: 260px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.contact-text {
+  flex: 1 1 320px;
+  color: #1e293b;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.contact-text h2 {
+  color: #003366;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.contact-text p {
+  margin-bottom: 1.2rem;
+}
+
+.email-link {
+  color: #0ea5e9;
+  font-weight: 600;
+  text-decoration: underline;
+}
+/* === CTA SECTION === */
+.cta-section {
+  background-color: #003366;
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  border-radius: 12px;
+  margin: 3rem auto 0;
+}
+
+.cta-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  font-size: 1.2rem;
+  max-width: 720px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.btn-cta-primary {
+  background-color: #00bcd4;
+  color: white;
+  padding: 0.75rem 1.75rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 188, 212, 0.4);
+  transition: background-color 0.3s ease;
+}
+
+.btn-cta-primary:hover {
+  background-color: #0097a7;
+}
+
+.btn-cta-secondary {
+  background-color: transparent;
+  color: white;
+  padding: 0.75rem 1.75rem;
+  font-weight: bold;
+  border: 2px solid white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-cta-secondary:hover {
+  background-color: white;
+  color: #003366;
+}
+
+
+
+/* === FOOTER === */
+.footer {
+  background-color: #1e293b;
+  color: white;
+  padding: 1.25rem 2rem;
+  font-size: 0.9rem;
+  margin-top: 4rem;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.footer-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* le menu responsive */
+ 
+
+.app.menu-open .nav {
+  display: flex;
+}
+ 
+
+
+/* === ANIMATION === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glassmorphism background */
+.login-bg-glass {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #e3eaf2 60%, #f6f8fa 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background-image: url("/imgs/trame_img2.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.login-glass-card {
+  position: relative;
+  z-index: 1;
+  background: rgba(255,255,255,0.85);
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(35,64,110,0.10);
+  max-width: 420px;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(200,220,255,0.18);
+  animation: fadeInUp 0.8s;
+}
+
+.login-logo {
+  height: 48px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.login-title {
+  color: #23406e;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+  letter-spacing: 0.5px;
+}
+
+.login-desc {
+  color: #5a6b7b;
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.login-form label {
+  text-align: left;
+  color: #23406e;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.custom-input {
+  background-color: #f9fafb;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  transition: border-color 0.3s;
+  font-size: 1rem;
+  padding: 0.7rem 1rem;
+}
+
+.custom-input:focus {
+  border-color: #7ca7d9;
+  box-shadow: 0 0 5px #7ca7d9;
+  outline: none;
+}
+
+.btn-login {
+  background-color: #23406e;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(35,64,110,0.12);
+  transition: background-color 0.3s;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+.btn-login:hover {
+  background-color: #3a5a8c;
+}
+
+.login-error {
+  color: #e53935;
+  background: #fff0f0;
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.98rem;
+}
+
+.login-links {
+  margin-top: 1rem;
+  font-size: 0.98rem;
+  color: #555;
+}
+
+.login-link {
+  color: #23406e;
+  text-decoration: none;
+  font-weight: 600;
+  margin: 0 0.2rem;
+  transition: color 0.2s;
+}
+
+.login-link:hover {
+  color: #7ca7d9;
+}
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+

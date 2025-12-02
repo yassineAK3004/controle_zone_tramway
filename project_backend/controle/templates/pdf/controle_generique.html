@@ -1,0 +1,135 @@
+{% load custom_filters %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            font-size: 13px;
+            color: #333;
+            margin: 30px;
+        }
+        .logo {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+        .title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #003366;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+        .agent {
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .section-title {
+            font-weight: bold;
+            font-size: 16px;
+            color: #0056b3;
+            margin-top: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .item {
+            margin: 10px 0;
+        }
+        .label {
+            font-weight: bold;
+        }
+        .conformite {
+            font-weight: bold;
+            margin-left: 8px;
+            color: #28a745;
+        }
+        .conformite.non {
+            color: #dc3545;
+        }
+        .commentaire {
+            margin-left: 20px;
+            color: #555;
+            font-style: italic;
+        }
+        .footer {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+        .date-controle {
+            font-style: italic;
+            color: #555;
+        }
+        .signature-container {
+            text-align: right;
+            width: 200px;
+        }
+        .signature-label {
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .signature-line {
+            border-top: 1px solid #000;
+            height: 1px;
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    {% if logo_path %}
+        <img src="{{ logo_path }}" alt="Logo" class="logo">
+    {% endif %}
+
+    <div class="title">CONTRÔLE DE {{ controle.zone_type|upper }}</div>
+    <div class="subtitle">Zone : {{ zone_nom }}</div>
+
+    <div class="agent">Agent responsable : {{ agent_nom }} {{ agent_prenom }}</div>
+
+    <div class="section-title">Détails du contrôle</div>
+    {% include "partials/resultat_item.html" with resultat=resultat only %}
+
+    {% if controle.zone_type|lower == "cdm" or controle.zone_type|lower == "cdr" %}
+        <div class="section-title">Score global</div>
+        <div class="item">
+            <span class="label">Score :</span>
+            <span class="conformite {% if score_global < 80 %}non{% endif %}">
+                {{ score_global }}%
+                {% if score_global >= 80 %}
+                    ✅ Conforme
+                {% elif score_global >= 50 %}
+                    ⚠️ Non Conforme (Mineure)
+                {% else %}
+                    ❌ Non Conforme (Majeure)
+                {% endif %}
+            </span>
+        </div>
+    {% endif %}
+
+    {% if controle.description %}
+        <div class="section-title">Commentaire global</div>
+        <div style="font-style: italic; color: #444;">{{ controle.description }}</div>
+    {% endif %}
+
+    <div class="footer" style="margin-top: 50px; border-top: 1px solid #999; padding-top: 15px; font-size: 12px; color: #444; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <strong>Date & Heure :</strong> {{ controle.d_et_h_de_controle|date:"d/m/Y H:i" }}
+    </div>
+    <div style="text-align: right;">
+        <div>Signature :__________________</div>
+        <div class="signature-line" style="border-top: 1px solid #000; width: 200px; margin-top: 5px;"></div>
+    </div>
+    </div>
+ 
+
+</body>
+</html>

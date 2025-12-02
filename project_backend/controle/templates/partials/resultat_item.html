@@ -1,0 +1,30 @@
+{% load custom_filters %}
+{% for key, value in resultat.items %}
+    {% if value.conformite %}
+        <div class="item">
+            <div class="label">
+                {{ key|replace_underscore }} :
+                <span class="conformite {% if value.conformite != 'Conforme' %}non{% endif %}">
+                    {{ value.conformite }}
+                </span>
+            </div>
+            {% if value.commentaire %}
+                <div class="commentaire">Commentaire : {{ value.commentaire }}</div>
+            {% endif %}
+        </div>
+    {% elif value.items %}
+        <div class="item" style="margin-top: 10px;">
+            <div class="label" style="text-decoration: underline;">
+                {{ key|replace_underscore }}
+            </div>
+            <div style="margin-left: 15px;">
+                {% include "partials/resultat_item.html" with resultat=value only %}
+            </div>
+        </div>
+    {% else %}
+        <div class="item">
+            <div class="label">{{ key|replace_underscore }} :</div>
+            <div>{{ value }}</div>
+        </div>
+    {% endif %}
+{% endfor %}
